@@ -1,0 +1,52 @@
+/* index.html */
+
+/* Home hero: a postcard built from the booth's own stickers, so the art previews the tool */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; padding: 24px 0 0; }
+.art { position: relative; width: 100%; max-width: 400px; aspect-ratio: 1; justify-self: center; }
+.postcard { position: absolute; inset: 6% 10% 6% 6%; display: flex; flex-direction: column; padding: 12px 12px 0;
+  background: #fff; border-radius: 10px; transform: rotate(-4deg); box-shadow: 0 8px 0 rgba(22, 50, 79, .18); }
+.postcard .sky { position: relative; flex: 1; overflow: hidden; border-radius: 4px; background: linear-gradient(#4fb8f0, #bfeaff 60%, #f4fcff); }
+.postcard .sky img { position: absolute; }
+.postcard .sun { width: 40%; right: 4%; top: 5%; }
+.postcard .isle { width: 56%; left: 6%; bottom: 14%; }
+.postcard .sea { width: 116%; left: -8%; bottom: -12%; }
+.postcard p { margin: 0; padding: 6px 4px 10px; text-align: center; font: 400 clamp(1rem, 3vw, 1.45rem)/1.3 "Pacifico", cursive; color: var(--laut); }
+.art > img { position: absolute; }
+.art .s1 { width: 22%; right: 0; top: 0; transform: rotate(12deg); }
+.art .s2 { width: 28%; right: -2%; bottom: 12%; transform: rotate(8deg); }
+.art .s3 { width: 26%; left: -4%; top: 18%; transform: rotate(-10deg); }
+
+/* Format picker on home: catalog card leads because it is the main use */
+.paths { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+.path { display: block; background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px; text-decoration: none; color: var(--ink); }
+a.path:hover { transform: rotate(-.6deg); }
+.path.main { grid-row: span 3; background: var(--gold); }
+.path > img { float: right; margin: -6px -4px 6px 10px; transform: rotate(8deg); }
+.tips { margin: 14px 0 18px; padding-left: 1.2em; }
+.path h3 { margin-top: 0; }
+.path p { margin: 0; }
+
+.teaser { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Home: how to use, three real steps, each card shows the sticker the booth itself uses */
+.how { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: h; }
+.how li { counter-increment: h; position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px 16px 16px; }
+.how li:nth-child(odd) { transform: rotate(-.6deg); }
+.how li:nth-child(2) { transform: rotate(.5deg); background: #fffaf0; }
+.how li::before { content: counter(h); position: absolute; top: -14px; left: 14px; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--gold); border: 2px solid var(--ink); font-weight: 800; }
+.how img { width: 64px; float: right; margin: -8px -4px 4px 8px; transform: rotate(8deg); }
+.how h3 { margin: 6px 0 4px; }
+.how p { margin: 0; }
+
+/* Tablet: single-column hero */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .art { max-width: 280px; grid-row: 1; }
+  .paths { grid-template-columns: repeat(3, 1fr); }
+  .path.main { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 760px) { .how { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 560px) {
+  .paths, .teaser { grid-template-columns: 1fr; }
+}

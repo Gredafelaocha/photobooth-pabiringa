@@ -1,0 +1,10 @@
+/* logo.html */
+
+/* Logo gallery */
+.logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 18px; }
+.logos li { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 14px; display: grid; gap: 8px; }
+.logos .pic { aspect-ratio: 1; display: grid; place-items: center; background: var(--sand); border-radius: 12px; }
+.logos .pic img { max-width: 85%; max-height: 85%; object-fit: contain; }
+.logos li.on { background: var(--gold); }
+.empty { text-align: center; padding: 32px 20px; border: 2px dashed var(--muted); border-radius: 20px; background: #fff; }
+.empty img { width: 110px; transform: rotate(-10deg); }

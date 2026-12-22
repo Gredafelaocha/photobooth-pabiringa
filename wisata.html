@@ -5,20 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funfact UMKM dan Wisata Pabiringa · Photobooth Pabiringa</title>
 <meta name="description" content="Fakta singkat UMKM dan wisata di sekitar Kelurahan Pabiringa, Jeneponto: Pantai Tamarunang, rumput laut, lontar, garam. Lengkap dengan sumbernya.">
-<link rel="icon" href="assets/kkn/favicon.png">
-<link rel="apple-touch-icon" href="assets/kkn/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/funfact.css">
+<script src="js/components/site-header.js"></script>
+<script src="js/components/site-footer.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="index.html"><img src="assets/kkn/logo-kkn.png" alt=""><span>Photobooth Pabiringa<small>oleh KKN-PPM UGM Butta Bulaeng</small></span></a>
-  <nav aria-label="Menu utama">
-    <a href="booth.html#ambil">Ambil Foto</a>
-    <a href="booth.html#upload">Upload Foto</a>
-    <a href="logo.html">Logo UMKM</a>
-    <a href="kuliner.html" aria-current="page">Funfact</a>
-  </nav>
-</header>
+<site-header current="funfact"></site-header>
 
 <main>
   <h1>Funfact UMKM dan wisata</h1>
@@ -35,7 +31,7 @@
         <p>Pantai ini terletak di Dusun Tamarunang, Kelurahan Pabiringa, sekitar 8 km dari Bontosunggu (ibu kota Jeneponto) dan 130 km dari Makassar.</p>
         <small>Sumber: <a href="https://id.wikipedia.org/wiki/Pantai_Tamarunang" target="_blank" rel="noopener">Wikipedia</a></small>
       </div>
-      <img src="assets/stiker/pulau.svg" alt="">
+      <img src="assets/stickers/pulau.svg" alt="">
     </li>
     <li class="fact">
       <span class="tag">Sore hari</span>
@@ -93,10 +89,6 @@
   </div>
 </main>
 
-<footer>
-  <div class="wave" aria-hidden="true"></div>
-  <img class="mark" src="assets/kkn/logo-ugm-kkn.png" width="304" height="59" alt="Universitas Gadjah Mada, DPKM UGM, dan KKN Butta Bulaeng">
-  <p>Dibuat oleh tim KKN-PPM UGM Butta Bulaeng untuk UMKM dan wisata Kelurahan Pabiringa, Binamu, Jeneponto.</p>
-</footer>
+<site-footer></site-footer>
 </body>
 </html>

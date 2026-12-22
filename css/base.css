@@ -1,0 +1,42 @@
+/* Shared by every page: fonts, colours, type, buttons and small helpers (.row, .wave, .hint, .box). */
+/* Palette from the Butta Bulaeng logo (sun gold, sea teal, sand); rounded type (Baloo 2). */
+/* Fonts are self-hosted (latin subset, SIL OFL; licences in assets/fonts) so canvas text never depends on a CDN. */
+@font-face { font-family: "Baloo 2"; src: url(../assets/fonts/baloo-2.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Bagel Fat One"; src: url(../assets/fonts/bagel-fat-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Pacifico"; src: url(../assets/fonts/pacifico.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../assets/fonts/caveat.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../assets/fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root {
+  --sand: #fff4e0; --sand-2: #f3e3c8; --ink: #3d1f10; --muted: #6b4a36;
+  --gold: #f6ad2e; --malam: #16324f; --laut: #1b6472;
+  --r: 14px;
+  font-family: "Baloo 2", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sand); color: var(--ink); line-height: 1.55; overflow-x: hidden; }
+img { max-width: 100%; }
+a { color: var(--laut); }
+:focus-visible { outline: 3px solid var(--laut); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { line-height: 1.15; margin: .3em 0 .4em; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+h2 { font-size: clamp(1.4rem, 3.6vw, 2rem); }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px;
+  border: 2px solid var(--ink); border-radius: var(--r); background: #fff; color: var(--ink); font: inherit; font-weight: 800;
+  text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+.btn:hover { transform: translateY(-1px) rotate(-1deg); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn.primary { background: var(--gold); }
+.btn.sea { background: var(--laut); color: #fff; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* Sea divider drawn in the logo's teal */
+.wave { height: 28px; margin: 36px 0 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='28'%3E%3Cpath d='M0 14 Q20 0 40 14 T80 14' fill='none' stroke='%231b6472' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center / 80px 28px; }
+.hint { color: var(--muted); font-size: .95rem; margin: 0; }
+summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 800; }
+.box { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 16px; margin: 18px 0; }

@@ -4,20 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ambil Foto · Photobooth Pabiringa</title>
-<link rel="icon" href="assets/kkn/favicon.png">
-<link rel="apple-touch-icon" href="assets/kkn/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/booth.css">
+<script src="js/components/site-header.js"></script>
+<script src="js/components/site-footer.js" defer></script>
+<script type="module" src="js/booth/main.js"></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="index.html"><img src="assets/kkn/logo-kkn.png" alt=""><span>Photobooth Pabiringa<small>oleh KKN-PPM UGM Butta Bulaeng</small></span></a>
-  <nav aria-label="Menu utama">
-    <a href="booth.html#ambil" data-mode="ambil">Ambil Foto</a>
-    <a href="booth.html#upload" data-mode="upload">Upload Foto</a>
-    <a href="logo.html">Logo UMKM</a>
-    <a href="kuliner.html">Funfact</a>
-  </nav>
-</header>
+<site-header></site-header>
 
 <main>
   <div class="booth-head">
@@ -34,7 +31,7 @@
     <div class="stage" id="stage">
       <video id="video" playsinline muted aria-label="Pratinjau kamera"></video>
       <div class="drop" id="drop" hidden>
-        <img src="assets/stiker/kamera.svg" alt="">
+        <img src="assets/stickers/kamera.svg" alt="">
         <p>Seret foto ke sini, atau</p>
         <button class="btn primary" type="button" id="pick">Pilih foto</button>
       </div>
@@ -147,13 +144,8 @@
   <input type="file" id="file" accept="image/*" hidden>
 </main>
 
-<footer>
-  <div class="wave" aria-hidden="true"></div>
-  <img class="mark" src="assets/kkn/logo-ugm-kkn.png" width="304" height="59" alt="Universitas Gadjah Mada, DPKM UGM, dan KKN Butta Bulaeng">
+<site-footer>
   <p>Foto diolah langsung di perangkatmu dan tidak dikirim ke server.</p>
-</footer>
-<script src="lib.js"></script>
-<script src="data.js"></script>
-<script src="booth.js"></script>
+</site-footer>
 </body>
 </html>

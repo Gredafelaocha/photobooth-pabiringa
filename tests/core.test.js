@@ -1,6 +1,7 @@
-// Run: node test.js
-const assert = require("assert");
-const { cover, slots, FORMATS, inkOn, DARK, markBox } = require("./lib.js");
+// Run: node tests/core.test.js
+import assert from "node:assert";
+import { cover, slots, FORMATS, markBox } from "../js/core/layout.js";
+import { inkOn, DARK, mix } from "../js/core/color.js";
 
 // Watermark stays small, fully inside every format, and in the top-right corner (logo row is about 4:1).
 for (const f of Object.values(FORMATS)) {
@@ -15,6 +16,8 @@ assert.strictEqual(inkOn("#ffffff"), DARK);
 assert.strictEqual(inkOn("#ffd23f"), DARK);
 assert.strictEqual(inkOn("#1b6472"), "#ffffff");
 assert.strictEqual(inkOn(DARK), "#ffffff");
+assert.strictEqual(mix("#000000", "#ffffff", 0.5), "#808080");
+assert.strictEqual(mix("#ff4fa3", "#ffffff", 0), "#ff4fa3");
 
 // Wide 1600x900 photo into a square: crop sides, keep full height.
 assert.deepStrictEqual(cover(1600, 900, 1000, 1000), { sx: 350, sy: 0, sw: 900, sh: 900 });

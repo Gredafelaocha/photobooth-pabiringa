@@ -1,0 +1,24 @@
+/* kuliner.html and wisata.html */
+
+.modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+.modes a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 800; background: #fff; }
+.modes a[aria-current="page"] { background: var(--gold); }
+
+/* Funfacts: cards tilt a little differently, like notes pinned on a board */
+.facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.fact { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 16px 18px; }
+.fact:nth-child(3n+1) { transform: rotate(-.8deg); }
+.fact:nth-child(3n+2) { transform: rotate(.6deg); background: #fffaf0; }
+.fact.big { grid-column: 1 / -1; background: var(--gold); transform: none; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.fact.big img { width: clamp(90px, 18vw, 160px); transform: rotate(6deg); }
+.fact .tag { font-size: .85rem; font-weight: 800; color: var(--laut); }
+.fact.big .tag { color: var(--ink); }
+.fact h3 { margin: .1em 0 .3em; }
+.fact p { margin: 0; }
+.fact small { display: block; margin-top: 10px; color: var(--muted); }
+.fact.big small, .fact.big small a { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .fact.big { grid-template-columns: 1fr; }
+  .fact.big img { justify-self: end; margin-top: -10px; }
+}

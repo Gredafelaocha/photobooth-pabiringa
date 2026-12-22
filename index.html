@@ -5,20 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobooth Pabiringa</title>
 <meta name="description" content="Photobooth online gratis untuk foto katalog UMKM dan foto kenangan wisata di Kelurahan Pabiringa, Binamu, Jeneponto.">
-<link rel="icon" href="assets/kkn/favicon.png">
-<link rel="apple-touch-icon" href="assets/kkn/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/home.css">
+<script src="js/components/site-header.js"></script>
+<script src="js/components/site-footer.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="index.html"><img src="assets/kkn/logo-kkn.png" alt=""><span>Photobooth Pabiringa<small>oleh KKN-PPM UGM Butta Bulaeng</small></span></a>
-  <nav aria-label="Menu utama">
-    <a href="booth.html#ambil">Ambil Foto</a>
-    <a href="booth.html#upload">Upload Foto</a>
-    <a href="logo.html">Logo UMKM</a>
-    <a href="kuliner.html">Funfact</a>
-  </nav>
-</header>
+<site-header></site-header>
 
 <main>
   <section class="hero">
@@ -33,15 +29,15 @@
     <div class="art" aria-hidden="true">
       <div class="postcard">
         <div class="sky">
-          <img class="sun" src="assets/stiker/matahari.svg" alt="">
-          <img class="isle" src="assets/stiker/pulau.svg" alt="">
-          <img class="sea" src="assets/stiker/ombak.svg" alt="">
+          <img class="sun" src="assets/stickers/matahari.svg" alt="">
+          <img class="isle" src="assets/stickers/pulau.svg" alt="">
+          <img class="sea" src="assets/stickers/ombak.svg" alt="">
         </div>
         <p>Halo dari Pabiringa!</p>
       </div>
-      <img class="s1" src="assets/stiker/kilau.svg" alt="">
-      <img class="s2" src="assets/stiker/es-kelapa.svg" alt="">
-      <img class="s3" src="assets/stiker/garam.svg" alt="">
+      <img class="s1" src="assets/stickers/kilau.svg" alt="">
+      <img class="s2" src="assets/stickers/es-kelapa.svg" alt="">
+      <img class="s3" src="assets/stickers/garam.svg" alt="">
     </div>
   </section>
 
@@ -51,17 +47,17 @@
     <h2 id="cara">Cara pakai</h2>
     <ol class="how">
       <li>
-        <img src="assets/stiker/kamera.svg" alt="">
+        <img src="assets/stickers/kamera.svg" alt="">
         <h3>Ambil atau upload foto</h3>
         <p>Pilih ukurannya dulu: 1:1 untuk katalog, 9:16 untuk status dan story, strip untuk kenangan wisata.</p>
       </li>
       <li>
-        <img src="assets/stiker/hati.svg" alt="">
+        <img src="assets/stickers/hati.svg" alt="">
         <h3>Hias sesukamu</h3>
         <p>Mulai dari template, lalu ganti tulisannya, tambah stiker, dan pasang logo usaha.</p>
       </li>
       <li>
-        <img src="assets/stiker/tas-belanja.svg" alt="">
+        <img src="assets/stickers/tas-belanja.svg" alt="">
         <h3>Unduh dan bagikan</h3>
         <p>Kirim ke WhatsApp, Instagram, atau Google Maps. Watermark kecil logo UGM, DPKM, dan Butta Bulaeng ikut di pojok foto.</p>
       </li>
@@ -92,7 +88,7 @@
         <p>Status WhatsApp dan story Instagram.</p>
       </a>
       <a class="path" href="booth.html?f=strip#ambil">
-        <img src="assets/stiker/kamera.svg" alt="" width="90">
+        <img src="assets/stickers/kamera.svg" alt="" width="90">
         <h3>Strip 3 foto</h3>
         <p>Gaya photobooth untuk kenangan pengunjung wisata.</p>
       </a>
@@ -116,12 +112,9 @@
   </section>
 </main>
 
-<footer>
-  <div class="wave" aria-hidden="true"></div>
-  <img class="mark" src="assets/kkn/logo-ugm-kkn.png" width="304" height="59" alt="Universitas Gadjah Mada, DPKM UGM, dan KKN Butta Bulaeng">
-  <p>Dibuat oleh tim KKN-PPM UGM Butta Bulaeng untuk UMKM dan wisata Kelurahan Pabiringa, Binamu, Jeneponto.</p>
+<site-footer>
   <p>Alur photobooth terinspirasi dari <a href="https://github.com/awksrj/web-photobooth-0" target="_blank" rel="noopener">The Photobooth</a> dan <a href="https://github.com/LanishaThomas/photobooth-website" target="_blank" rel="noopener">photobooth-website</a> karya Lanisha Thomas.</p>
   <p>Kode situs ini open source dengan lisensi MIT: boleh dipakai, diubah, dan dibagikan lagi.</p>
-</footer>
+</site-footer>
 </body>
 </html>
