@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo UMKM · Photobooth Pabiringa</title>
+<link rel="icon" href="assets/kkn/favicon.png">
+<link rel="apple-touch-icon" href="assets/kkn/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/kkn/logo-kkn.png" alt=""><span>Photobooth Pabiringa<small>oleh KKN-PPM UGM Butta Bulaeng</small></span></a>
+  <nav aria-label="Menu utama">
+    <a href="booth.html#ambil">Ambil Foto</a>
+    <a href="booth.html#upload">Upload Foto</a>
+    <a href="logo.html" aria-current="page">Logo UMKM</a>
+    <a href="kuliner.html">Funfact</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Logo UMKM Pabiringa</h1>
+  <p class="lead">Logo usaha yang didesain tim KKN Butta Bulaeng. Pilih satu, lalu langsung pasang di foto katalog.</p>
+
+  <ul class="logos" id="list" hidden></ul>
+
+  <div class="empty" id="empty" hidden>
+    <img src="assets/stiker/bunga.svg" alt="">
+    <h2>Logonya masih digambar</h2>
+    <p>Tim KKN sedang mendesain logo untuk UMKM Pabiringa. Logo yang sudah jadi muncul di halaman ini dan bisa langsung dipasang di foto.</p>
+    <p>Sudah punya logo sendiri? Upload logonya di langkah hias foto.</p>
+    <a class="btn primary" href="booth.html#upload">Hias foto dengan logo sendiri</a>
+  </div>
+
+  <details class="box">
+    <summary>Untuk tim desain: cara menambah logo</summary>
+    <ol>
+      <li>Simpan logo sebagai PNG berlatar transparan, sisi terpanjang minimal 600 px.</li>
+      <li>Taruh filenya di folder <code>assets/logo-umkm/</code>, misalnya <code>assets/logo-umkm/nama-usaha.png</code>.</li>
+      <li>Buka <code>data.js</code>, lalu tambahkan satu baris di dalam <code>LOGO_UMKM</code> sesuai contoh di file itu.</li>
+    </ol>
+  </details>
+</main>
+
+<footer>
+  <div class="wave" aria-hidden="true"></div>
+  <img class="mark" src="assets/kkn/logo-ugm-kkn.png" width="304" height="59" alt="Universitas Gadjah Mada, DPKM UGM, dan KKN Butta Bulaeng">
+  <p>Dibuat oleh tim KKN-PPM UGM Butta Bulaeng untuk UMKM dan wisata Kelurahan Pabiringa, Binamu, Jeneponto.</p>
+</footer>
+<script src="lib.js"></script>
+<script src="data.js"></script>
+<script>
+  (() => {
+    const { store, KEY, esc } = BoothLib;
+    const list = document.getElementById("list"), used = store.get(KEY.used);
+    list.hidden = !LOGO_UMKM.length;
+    document.getElementById("empty").hidden = LOGO_UMKM.length > 0;
+    for (const l of LOGO_UMKM) {
+      const li = document.createElement("li");
+      if (l.id === used) li.className = "on";
+      li.innerHTML = `<div class="pic"><img src="${esc(l.file)}" alt="Logo ${esc(l.nama)}" loading="lazy"></div>
+        <h3>${esc(l.nama)}</h3><p class="hint">${esc(l.usaha || "")}</p>
+        <div class="row"><a class="btn primary" href="booth.html?logo=${encodeURIComponent(l.id)}#ambil">Pasang di foto</a>
+        <a class="btn" href="${esc(l.file)}" download>Unduh</a></div>`;
+      li.querySelector(".btn.primary").addEventListener("click", () => store.set(KEY.used, l.id));
+      li.querySelector("img").onerror = e => e.target.replaceWith(Object.assign(document.createElement("p"),
+        { className: "hint", textContent: "File logo belum ada di folder assets/logo-umkm." }));
+      list.append(li);
+    }
+  })();
+</script>
+</body>
+</html>

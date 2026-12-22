@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambil Foto · Photobooth Pabiringa</title>
+<link rel="icon" href="assets/kkn/favicon.png">
+<link rel="apple-touch-icon" href="assets/kkn/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/kkn/logo-kkn.png" alt=""><span>Photobooth Pabiringa<small>oleh KKN-PPM UGM Butta Bulaeng</small></span></a>
+  <nav aria-label="Menu utama">
+    <a href="booth.html#ambil" data-mode="ambil">Ambil Foto</a>
+    <a href="booth.html#upload" data-mode="upload">Upload Foto</a>
+    <a href="logo.html">Logo UMKM</a>
+    <a href="kuliner.html">Funfact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="booth-head">
+    <h1 id="pageTitle">Ambil Foto</h1>
+    <ol class="steps" id="steps" aria-label="Langkah">
+      <li aria-current="step">Foto</li>
+      <li>Hias</li>
+      <li>Unduh</li>
+    </ol>
+  </div>
+  <p class="lead" id="lead"></p>
+
+  <div class="booth">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted aria-label="Pratinjau kamera"></video>
+      <div class="drop" id="drop" hidden>
+        <img src="assets/stiker/kamera.svg" alt="">
+        <p>Seret foto ke sini, atau</p>
+        <button class="btn primary" type="button" id="pick">Pilih foto</button>
+      </div>
+      <canvas id="out" tabindex="0" hidden aria-label="Pratinjau hasil foto. Pilih teks atau stiker lalu geser dengan jari, mouse, atau tombol panah."></canvas>
+      <div class="count" id="count" aria-hidden="true"></div>
+      <button class="shutter" type="button" id="shoot" disabled>Jepret</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </div>
+
+    <div class="panel">
+      <section id="step1">
+        <fieldset>
+          <legend>Ukuran foto</legend>
+          <div class="chips" id="formats"></div>
+          <p class="hint" id="fmtHint"></p>
+        </fieldset>
+        <div class="row" id="camCtl">
+          <label class="field">Hitung mundur
+            <select id="timer">
+              <option value="0">Langsung</option>
+              <option value="3" selected>3 detik</option>
+              <option value="5">5 detik</option>
+              <option value="10">10 detik</option>
+            </select>
+          </label>
+          <button class="btn" type="button" id="flip" hidden>Ganti kamera</button>
+        </div>
+        <div>
+          <span class="label">Foto kamu</span>
+          <div class="thumbs" id="thumbs"></div>
+          <p class="hint" id="thumbHint"></p>
+        </div>
+        <button class="btn primary" type="button" id="toEdit" disabled>Lanjut hias</button>
+      </section>
+
+      <section id="step2" hidden>
+        <div class="box" id="selBox" hidden>
+          <p class="label" id="selName"></p>
+          <p class="hint">Geser di foto untuk memindahkan.</p>
+          <div class="tool" id="txtCtl" hidden>
+            <label class="field">Isi teks <textarea id="txt" rows="2" maxlength="80"></textarea></label>
+            <label class="field">Jenis huruf <select id="font"></select></label>
+            <fieldset><legend>Warna</legend>
+              <div class="chips colors" id="colors"></div>
+              <label class="check">Warna lain <input type="color" id="colorAny"></label>
+            </fieldset>
+            <fieldset><legend>Efek</legend><div class="chips" id="effects"></div></fieldset>
+          </div>
+          <label class="field">Ukuran <input type="range" id="size" min="4" max="90"></label>
+          <label class="field">Putar <input type="range" id="rot" min="-45" max="45"></label>
+          <div class="row">
+            <button class="btn" type="button" id="dup">Salin</button>
+            <button class="btn" type="button" id="del">Hapus</button>
+            <button class="btn" type="button" id="next">Pilih berikutnya</button>
+          </div>
+        </div>
+
+        <div id="tools">
+          <div class="tabs" role="tablist" aria-label="Alat hias">
+            <button type="button" role="tab" id="tab-template" aria-controls="p-template" aria-selected="true">Template</button>
+            <button type="button" role="tab" id="tab-teks" aria-controls="p-teks" aria-selected="false" tabindex="-1">Teks</button>
+            <button type="button" role="tab" id="tab-stiker" aria-controls="p-stiker" aria-selected="false" tabindex="-1">Stiker</button>
+            <button type="button" role="tab" id="tab-logo" aria-controls="p-logo" aria-selected="false" tabindex="-1">Logo</button>
+            <button type="button" role="tab" id="tab-bingkai" aria-controls="p-bingkai" aria-selected="false" tabindex="-1">Bingkai</button>
+            <button type="button" role="tab" id="tab-label" aria-controls="p-label" aria-selected="false" tabindex="-1">Nama &amp; harga</button>
+          </div>
+
+          <div class="tool" role="tabpanel" id="p-template" aria-labelledby="tab-template">
+            <p class="hint">Ketuk satu template untuk mulai cepat. Tulisan dan stikernya tetap bisa diganti.</p>
+            <div class="templates" id="templates"></div>
+          </div>
+          <div class="tool" role="tabpanel" id="p-teks" aria-labelledby="tab-teks" hidden>
+            <button class="btn primary" type="button" id="addText">Tambah teks</button>
+            <p class="hint">Atau pilih gaya siap pakai. Isi, huruf, warna, dan efeknya tetap bisa diubah.</p>
+            <div class="presets" id="presets"></div>
+          </div>
+          <div class="tool" role="tabpanel" id="p-stiker" aria-labelledby="tab-stiker" hidden>
+            <p class="hint">Ketuk stiker untuk menaruhnya di foto.</p>
+            <div class="tool" id="stickers"></div>
+          </div>
+          <div class="tool" role="tabpanel" id="p-logo" aria-labelledby="tab-logo" hidden>
+            <p class="hint">Logo usaha muncul di pojok kiri atas foto. Ketuk logonya di foto untuk menggeser atau mengubah ukuran.</p>
+            <select id="logoSel" aria-label="Pilih logo UMKM"></select>
+            <button class="btn" type="button" id="logoPick">Upload logo sendiri</button>
+            <input type="file" id="logoFile" accept="image/png,image/webp,image/svg+xml,image/jpeg" hidden>
+            <p class="hint">Logo buatan tim ada di halaman <a href="logo.html">Logo UMKM</a>.</p>
+          </div>
+          <div class="tool" role="tabpanel" id="p-bingkai" aria-labelledby="tab-bingkai" hidden>
+            <fieldset><legend>Bingkai</legend><div class="chips" id="frames"></div></fieldset>
+            <fieldset><legend>Filter</legend><div class="chips" id="filters"></div></fieldset>
+          </div>
+          <div class="tool" role="tabpanel" id="p-label" aria-labelledby="tab-label" hidden>
+            <p class="hint">Nama, harga, dan tanggal tampil rapi di bagian bawah foto. Cocok untuk katalog.</p>
+            <label class="field">Nama produk atau tempat <input type="text" id="judul" maxlength="40" placeholder="Contoh: Gula Merah Lontar"></label>
+            <label class="field">Harga atau keterangan <input type="text" id="note" maxlength="50" placeholder="Contoh: Rp15.000 per biji"></label>
+            <label class="check"><input type="checkbox" id="date"> Tampilkan tanggal</label>
+          </div>
+        </div>
+
+        <p class="hint">Ketuk teks, stiker, atau logo di foto untuk memilihnya. Ketuk dua kali pada teks untuk mengubah isinya. Dengan keyboard: pindah ke foto pakai Tab, lalu tombol panah.</p>
+        <p class="hint">Foto yang diunduh otomatis diberi watermark kecil logo UGM, DPKM, dan Butta Bulaeng di pojok kanan atas.</p>
+        <button class="btn" type="button" id="back">Foto ulang</button>
+        <div class="actions">
+          <button class="btn primary" type="button" id="save">Unduh foto</button>
+          <button class="btn sea" type="button" id="share" hidden>Bagikan</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</main>
+
+<footer>
+  <div class="wave" aria-hidden="true"></div>
+  <img class="mark" src="assets/kkn/logo-ugm-kkn.png" width="304" height="59" alt="Universitas Gadjah Mada, DPKM UGM, dan KKN Butta Bulaeng">
+  <p>Foto diolah langsung di perangkatmu dan tidak dikirim ke server.</p>
+</footer>
+<script src="lib.js"></script>
+<script src="data.js"></script>
+<script src="booth.js"></script>
+</body>
+</html>
